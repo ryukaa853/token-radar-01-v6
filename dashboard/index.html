@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar v6 — every pre-token protocol ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <p class="kicker">TOKEN RADAR &middot; v6 &middot; <span id="asof"></span></p>
+    <h1>Which pre-token protocol is worth farming next?</h1>
+    <p class="lede">198 protocols that record no token, ranked by what a launch would be
+    worth if their record stayed as it is. The value is fitted, not flat: a
+    log-log model on 128 traded comparables, so big pools earn lower
+    multiples. Every row carries a farm plan with its cost and its time.</p>
+    <p class="caveat">Implied value is this radar&rsquo;s own claim, never a promise.
+    &ldquo;Records no token&rdquo; means DefiLlama&rsquo;s record shows none — a protocol
+    may still have a token its record does not carry. Farm costs are gas
+    estimates at November 2026 levels; re-check live gas before acting.</p>
+  </div>
+</header>
+
+<main>
+  <section class="kpis" id="kpis" aria-label="Headline numbers"></section>
+
+  <section class="panel" id="model">
+    <h2>How the value is fitted</h2>
+    <p class="model-eq" id="model-eq"></p>
+    <p id="model-text"></p>
+    <div class="model-grid">
+      <div>
+        <h3>Fitted multiples at $100M TVL</h3>
+        <table class="mini" id="cat-table">
+          <thead><tr><th>Category</th><th>Comps</th><th>Multiple</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div>
+        <h3>What growth and age do</h3>
+        <p id="growth-note"></p>
+        <h3>What is not ranked</h3>
+        <p id="screened-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="detail" hidden>
+    <h2 id="detail-title">Protocol detail</h2>
+    <div id="detail-body"></div>
+  </section>
+
+  <section class="panel">
+    <h2>The board <span class="count" id="row-count"></span></h2>
+    <div class="controls">
+      <label>Search <input id="q" type="search" placeholder="name or slug" autocomplete="off"></label>
+      <label>Category <select id="f-cat"><option value="">All categories</option></select></label>
+      <label>Chain <select id="f-chain"><option value="">All chains</option></select></label>
+      <label class="check"><input id="f-watch" type="checkbox"> Watchlist only</label>
+      <label>Sort <select id="f-sort">
+        <option value="rank">Rank (implied value)</option>
+        <option value="tvl">TVL</option>
+        <option value="multiple">Multiple</option>
+        <option value="growth">7-day growth</option>
+        <option value="age">Years tracked</option>
+        <option value="budget">Farm budget</option>
+      </select></label>
+    </div>
+    <div class="table-wrap">
+      <table class="board" id="board">
+        <thead><tr>
+          <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+          <th class="num">Multiple</th><th class="num">Implied value</th>
+          <th class="num">Farm budget</th><th class="num">Weeks</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="table-note" id="table-note"></p>
+  </section>
+
+  <section class="panel" id="comps">
+    <h2>The comparables the model is fitted on</h2>
+    <p>128 protocols whose token already trades, with their actual market cap
+    next to the model's fitted value. The model is judged on these, not on
+    the board: leave-one-out median error <span id="loo"></span> in log
+    points, against <span id="loo-base"></span> for a flat per-category
+    multiple. Click a row to see it on the board&rsquo;s scale.</p>
+    <div class="table-wrap">
+      <table class="mini" id="comp-table">
+        <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+        <th class="num">Actual mcap</th><th class="num">Fitted value</th><th class="num">Log error</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="screened">
+    <h2>Also tracked — not ranked</h2>
+    <p id="screened-text"></p>
+    <div class="table-wrap">
+      <table class="mini" id="screened-table">
+        <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th>Why it is not ranked</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Token Radar v6 &middot; built from a frozen DefiLlama snapshot (see board data
+  for the fetch date and source). Nothing on this page fetches the network: the
+  data ships with the page. A board is a claim about value, not a prediction
+  that a token will launch, or when.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
